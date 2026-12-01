@@ -8,6 +8,9 @@ import { Textarea } from "@/components/ui/textarea";
 import GlassmorphismCard from "@/components/glassmorphism-card";
 import { MapPin, Clock, Send, Loader2, Instagram, Linkedin } from "lucide-react";
 import { toast } from "sonner";
+import { sendContactEmail } from "@/lib/contact-email";
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const INSTAGRAM_URL =
   "https://www.instagram.com/nevodeeig?lqvp=ZDNlZDc0MzIxNw==";
@@ -31,9 +34,7 @@ export default function ContactPage() {
     const timeline = ((formData.get("timeline") as string) || "").trim();
     const honeypot = ((formData.get("honeypot") as string) || "").trim();
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailRegex.test(email)) {
+    if (!EMAIL_REGEX.test(email)) {
       toast.error("Please enter a valid email address.");
       return;
     }
@@ -45,31 +46,21 @@ export default function ContactPage() {
 
     setIsSubmitting(true);
     try {
-      const res = await fetch("/api/send-email", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          message,
-          projectType,
-          timeline,
-          honeypot,
-        }),
+      const result = await sendContactEmail({
+        name,
+        email,
+        message,
+        projectType,
+        timeline,
+        honeypot,
       });
 
-      const result = await res.json().catch(() => ({}));
-
-      if (res.ok) {
+      if (result.ok) {
         toast.success("Message sent successfully!");
         form.reset();
       } else {
         toast.error(result.error || "Something went wrong. Please try again.");
       }
-    } catch {
-      toast.error("Network error. Please try again.");
     } finally {
       setIsSubmitting(false);
     }

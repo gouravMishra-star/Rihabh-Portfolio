@@ -1,6 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Static export: `next build` writes a fully static site to ./out
+  // that can be uploaded to Cloudflare Pages via drag and drop.
+  output: "export",
   images: {
+    // Image optimization requires a Node server, which static hosting lacks.
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
@@ -11,31 +16,6 @@ const nextConfig = {
         hostname: "i.ytimg.com",
       },
     ],
-  },
-  async headers() {
-    return [
-      {
-        source: "/:path*",
-        headers: [
-          {
-            key: "X-Frame-Options",
-            value: "DENY",
-          },
-          {
-            key: "X-Content-Type-Options",
-            value: "nosniff",
-          },
-          {
-            key: "Referrer-Policy",
-            value: "strict-origin-when-cross-origin",
-          },
-          {
-            key: "Permissions-Policy",
-            value: "camera=(), microphone=(), geolocation=()",
-          },
-        ],
-      },
-    ];
   },
 };
 
