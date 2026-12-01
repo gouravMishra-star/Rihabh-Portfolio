@@ -11,30 +11,24 @@ import {
   specializations,
 } from "@/db/skills";
 
-const DISCIPLINE_VISUALS: Record<string, { src: string; caption: string }> = {
+const DISCIPLINE_VISUALS: Record<string, { src: string }> = {
   "Motion Design": {
     src: "/cinema/craft-motion.jpg",
-    caption: "2D & 3D Animation · Kinetic Typography · Brand Systems",
   },
   "AI Video Production": {
     src: "/cinema/hero-cinema-bg.jpg",
-    caption: "Generative Video · AI Image & Audio · Hybrid Pipelines",
   },
   Educational: {
     src: "https://img.youtube.com/vi/Sf36V2zy2r0/hqdefault.jpg",
-    caption: "Visual Storytelling · Animated Diagrams · Clear Pacing",
   },
   "SaaS Explainer": {
     src: "https://img.youtube.com/vi/hS5bBCD4k-g/hqdefault.jpg",
-    caption: "UI Animation · Product Launches · Conversion Storytelling",
   },
   "Product Ads": {
     src: "https://img.youtube.com/vi/41nRKWXIums/hqdefault.jpg",
-    caption: "Commercial Spots · 3D Reveals · High-Impact Hooks",
   },
   "3D Look Development": {
     src: "/cinema/craft-color-grading.jpg",
-    caption: "Lighting · Shading · Materials · Cinematic Compositing",
   },
 };
 
@@ -193,9 +187,6 @@ export default function SkillsSection() {
                 <div className="text-xl font-semibold tracking-[-0.02em] text-white mb-1">
                   {activeSpec.title}
                 </div>
-                <p className="font-timecode text-[11px] text-gray-300">
-                  {activeVisual.caption}
-                </p>
               </div>
             </div>
           </div>
@@ -257,9 +248,6 @@ export default function SkillsSection() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
             <span className="font-timecode text-xs uppercase tracking-[0.22em] text-cyan-300">
               Other Software Learnt &amp; Pipeline Tools
-            </span>
-            <span className="font-timecode text-[11px] text-gray-500">
-              VFX · Texturing · Lighting · 2D
             </span>
           </div>
 

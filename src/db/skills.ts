@@ -151,7 +151,7 @@ export const specializations = [
     ],
     icon: "❖",
     description:
-      "Sculpting light, texture, and atmosphere in Blender, Maya, Katana, and Substance Painter for film-grade frames.",
+      "Sculpting light, texture, and atmosphere for film-grade frames.",
   },
 ];
 

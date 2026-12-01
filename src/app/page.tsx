@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Hero from "@/components/hero";
 import SelectedWorks from "@/components/portfolio/selected-works";
-import AboutSection from "@/components/portfolio/about-section";
+import WorkSection from "@/components/portfolio/work-section";
 import SkillsSection from "@/components/portfolio/skills-section";
 import ExperienceSection from "@/components/portfolio/experience-section";
 import ContactSection from "@/components/portfolio/contact-section";
@@ -33,7 +33,7 @@ export default function HomePage() {
         />
       </Suspense>
 
-      <AboutSection />
+      <WorkSection />
 
       <SkillsSection />
 
